@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: ride-matching-backend
+  spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ride_matching
+    username: shwetamaurya
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  jwt:
+    secret: this-is-my-super-secret-key-for-ride-matching-backend-2026
+    expiration-minutes: 120
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
